@@ -1,6 +1,6 @@
-cmake_minimum_required(VERSION 3.27.1)
+cmake_minimum_required(VERSION 3.28)
 
-project(helloSFML CXX)
+project(HelloSFML LANGUAGES CXX)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/)
 
@@ -23,7 +23,7 @@ set(SFML_DIR "C:/SFML-3.1.0/lib/cmake/SFML") # Or where the sfml package *.cmake
 
 # 1. Locate the external SFML package and select required modules
 # Note: For SFML 2.x use "SFML", for SFML 3.x use "sfml3"
-find_package(SFML 3.1.0 COMPONENTS Graphics Window System REQUIRED)
+find_package(SFML 3.1.0 COMPONENTS Graphics Window System Audio REQUIRED)
 #find_package(freetype REQUIRED)
 
 add_definitions(-DSFML_STATIC)
@@ -38,7 +38,7 @@ add_executable(HelloSFML
 target_compile_features(HelloSFML PRIVATE cxx_std_20)
 
 
-target_link_libraries(HelloSFML PRIVATE SFML::Graphics SFML::Window SFML::System)
+target_link_libraries(HelloSFML PRIVATE SFML::Graphics SFML::Window SFML::System SFML::Audio)
 
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets")
